@@ -1,0 +1,10 @@
+[Unit]
+Description=Hand today's sunset time-lapse to the notify command
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/timelapse
+# Optional secrets for examples/telegram-send-video.py (TELEGRAM_BOT_TOKEN=..., TELEGRAM_CHAT_ID=...)
+EnvironmentFile=-%h/.config/timelapse/notify.env
+ExecStart=/usr/bin/python3 %h/timelapse/notify-sunset.py

@@ -1,0 +1,29 @@
+# Copy to config.toml and edit. timelapse.py reads config.toml if it exists, else this file.
+
+# Where the camera is, for local sunrise/sunset times (no internet needed).
+# Example point = downtown Chicago, IL. Put your own (2 decimals is plenty).
+latitude = 41.88
+longitude = -87.63
+timezone = "America/Chicago"
+
+# Where frames and videos go. Use a big disk: ~0.5 GB of frames per camera per day (kept 3 days).
+root = "~/timelapse-data"
+min_free_gb = 300            # capture pauses below this much free space
+
+# Only needed for "frigate:<camera>" sources in cameras.conf.
+frigate_url = "http://127.0.0.1:5000"
+frigate_recordings = "~/frigate/recordings"   # only used by `timelapse.py backfill`
+
+# Optional: docker container to restart when a camera's picture is frozen (main AND fallback).
+# Never put Frigate itself here. Max once per 15 min, 3 times a day.
+[restart_container]
+# front_cam = "my-camera-bridge"
+
+# Optional: what to do with each day's sunset video (notify-sunset.py).
+[notify]
+camera = "front_cam"
+kind = "sunset"              # sunset, sunrise or allday
+caption = "Sunset from the front camera, {date}"
+# Command to run; {file} and {caption} are replaced (shell-quoted). Empty = just print.
+# Example: command = "python3 examples/telegram-send-video.py {file} {caption}"
+command = ""

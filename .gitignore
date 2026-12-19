@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+config.toml
+cameras.conf
+sent.json
+sunset-log.csv
+*.log
+logs/
+*.env
+secrets/
+*.mp4
+*.jpg

@@ -1,0 +1,9 @@
+[Unit]
+Description=Build finished time-lapse videos and prune old ones
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+WorkingDirectory=%h/timelapse
+ExecStart=/usr/bin/python3 -u %h/timelapse/timelapse.py build

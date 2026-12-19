@@ -1,0 +1,13 @@
+[Unit]
+Description=Time-lapse frame capture
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/timelapse
+ExecStart=/usr/bin/python3 -u %h/timelapse/timelapse.py capture
+Restart=always
+RestartSec=30
+Nice=10
+
+[Install]
+WantedBy=default.target

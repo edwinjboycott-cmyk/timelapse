@@ -1,0 +1,9 @@
+[Unit]
+Description=Hourly check: hand off the sunset time-lapse once it is built (build runs at :07)
+
+[Timer]
+OnCalendar=*-*-* 16..23:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
